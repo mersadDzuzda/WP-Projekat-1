@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanban ploča</title>
+<link rel="stylesheet" href="../css/shared.css">
+<link rel="stylesheet" href="../css/retro.css">
+<link rel="stylesheet" href="../css/kanban.css">
+</head>
+<body>
+<div class="page">
+  <div class="toolbar" id="toolbar">
+    <h1>Kanban ploča</h1>
+    <div class="tools"></div>
+  </div>
+  <div class="stripes"></div>
+
+  <div class="buttons">
+    <button class="btn primary" id="addTaskBtn">+ Dodaj zadatak</button>
+    <button class="btn" id="saveBoardBtn">📷 Snimi (PNG)</button>
+    <button class="btn" id="clearBoardBtn">🗑 Očisti ploču</button>
+  </div>
+
+  <div id="capture">
+    <div class="board">
+      <div class="column" data-status="todo">
+        <h2>To Do <span class="count"></span></h2>
+        <div class="taskList"></div>
+      </div>
+      <div class="column" data-status="progress">
+        <h2>In Progress <span class="count"></span></h2>
+        <div class="taskList"></div>
+      </div>
+      <div class="column" data-status="done">
+        <h2>Done <span class="count"></span></h2>
+        <div class="taskList"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="kb-footer">
+    <p>Web programiranje 2026 © Internacionalna poslovno-informaciona akademija Tuzla</p>
+  </footer>
+</div>
+
+<!-- Modal: dodaj zadatak -->
+<div class="kb-overlay" id="taskModal">
+  <div class="kb-box">
+    <h3>Dodaj zadatak</h3>
+    <input type="text" id="taskInput" placeholder="Vaš zadatak..." maxlength="80">
+    <div class="kb-buttons">
+      <button class="btn primary" id="modalAdd">Dodaj</button>
+      <button class="btn" id="modalCancel">Poništi</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: očisti ploču -->
+<div class="kb-overlay" id="clearModal">
+  <div class="kb-box">
+    <h3>Očisti cijelu ploču?</h3>
+    <p>Ova se radnja ne može poništiti.</p>
+    <div class="kb-buttons">
+      <button class="btn danger" id="clearYes">Očisti</button>
+      <button class="btn" id="clearNo">Poništi</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="../js/shared.js"></script>
+<script src="../js/kanban.js"></script>
+</body>
+</html>

@@ -65,7 +65,7 @@ h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.1;font-weight:800;margin-bot
 .stat b{display:block;font-size:3rem;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stat span{color:var(--muted)}
 
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1.2rem}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;max-width:760px;margin:0 auto}
 .tile{background:var(--card);border-radius:var(--radius);padding:2rem 1rem;font-weight:600;border:1px solid rgba(255,255,255,.06);transition:.3s;display:flex;flex-direction:column;gap:.6rem;align-items:center}
 .tile span{font-size:2.6rem;transition:transform .4s}
 .tile:hover{transform:translateY(-8px);background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(129,140,248,.18));border-color:var(--a)}
@@ -141,3 +141,64 @@ body,.nav,.card,.tile,.stats,.menu,.footer,.drop-content{transition:background-c
 .tile:hover span,.card:hover .ico{transform:scale(1.08)}
 .logo:hover .logo-mark{transform:none}
 .cursor{animation-duration:1.6s}
+
+/* ===== RETRO TEMA ZA POČETNU ===== */
+html[data-theme="light"]{--bg:#f3e9d2;--bg2:#fbf4e2;--card:#fffdf5;--text:#1b1b1b;--muted:#6b5e45;--a:#e4572e;--b:#17bebb;--line:#1b1b1b;--shadow:#1b1b1b;--radius:8px}
+html[data-theme="dark"]{--bg:#2b2118;--bg2:#3a2d21;--card:#463727;--text:#f3e9d2;--muted:#c9b999;--a:#f2a900;--b:#17bebb;--line:#f3e9d2;--shadow:#000;--radius:8px}
+
+html[data-theme] body{font-family:"Courier New",Courier,monospace;background-color:var(--bg);background-image:radial-gradient(rgba(120,90,40,.22) 1.2px,transparent 1.2px);background-size:18px 18px}
+html[data-theme] .progress{height:5px;background:var(--a);border-bottom:2px solid var(--line)}
+
+/* Navigacija */
+html[data-theme] .nav,html[data-theme] .nav.scrolled{background:var(--bg2);backdrop-filter:none;border-bottom:3px solid var(--line);box-shadow:0 4px 0 var(--shadow)}
+html[data-theme] .logo-mark{background:var(--a);color:#1b1b1b;border:2px solid var(--line);border-radius:4px;box-shadow:2px 2px 0 var(--shadow)}
+html[data-theme] .logo-text{text-transform:uppercase;letter-spacing:.12em}
+html[data-theme] .burger,html[data-theme] .theme-toggle{background:var(--card);border:2px solid var(--line);border-radius:6px;box-shadow:3px 3px 0 var(--shadow);transition:transform .1s,box-shadow .1s}
+html[data-theme] .burger:hover,html[data-theme] .theme-toggle:hover{background:var(--a);border-color:var(--line);transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--shadow)}
+
+/* Bočni meni */
+html[data-theme] .menu{background:var(--bg2);border-right:3px solid var(--line);box-shadow:6px 0 0 var(--shadow)}
+html[data-theme] .menu-title{color:var(--muted);font-weight:700}
+html[data-theme] .menu>a,html[data-theme] .drop-btn{color:var(--text);text-transform:uppercase;font-weight:700;font-size:.95rem;letter-spacing:.04em;border:2px solid transparent;border-radius:6px}
+html[data-theme] .menu>a:hover,html[data-theme] .drop-btn:hover{background:var(--a);color:#1b1b1b;border-color:var(--line)}
+html[data-theme] .drop-content a{font-weight:700;border-radius:6px;border:2px solid transparent}
+html[data-theme] .drop-content a:hover{background:var(--b);color:#1b1b1b;border-color:var(--line);padding-left:1.3rem}
+html[data-theme] .overlay{background:rgba(27,27,27,.55);backdrop-filter:none}
+
+/* Hero */
+html[data-theme] .blob{display:none}
+html[data-theme] .hero{border-bottom:3px solid var(--line)}
+html[data-theme] .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:24px;border-top:3px solid var(--line);background:linear-gradient(to bottom,#e4572e 0 33%,#f2a900 33% 66%,#17bebb 66%)}
+html[data-theme] .scroll-hint{bottom:3.2rem}
+html[data-theme] .eyebrow{display:inline-block;background:var(--b);color:#1b1b1b;font-weight:700;padding:.3rem .9rem;border:2px solid var(--line);border-radius:4px;box-shadow:3px 3px 0 var(--shadow)}
+html[data-theme] h1{font-size:clamp(2rem,5vw,3.6rem);text-transform:uppercase;letter-spacing:.04em;text-shadow:4px 4px 0 var(--shadow)}
+html[data-theme] .grad{background:none;color:var(--a);-webkit-background-clip:border-box;background-clip:border-box}
+html[data-theme] .lead{color:var(--text)}
+
+/* Dugmad */
+html[data-theme] .btn{border:2px solid var(--line);border-radius:6px;background:var(--card);color:var(--text);text-transform:uppercase;font-weight:700;font-size:.9rem;letter-spacing:.04em;box-shadow:4px 4px 0 var(--shadow);transition:transform .1s,box-shadow .1s}
+html[data-theme] .btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--shadow);color:var(--text);border-color:var(--line)}
+html[data-theme] .btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+html[data-theme] .btn.primary{background:var(--a);color:#1b1b1b}
+html[data-theme] .btn.primary:hover{color:#1b1b1b;box-shadow:5px 5px 0 var(--shadow)}
+html[data-theme] .btn.ghost{background:var(--card)}
+html[data-theme] .btn.ghost:hover{background:var(--b);color:#1b1b1b}
+
+/* Sekcije i kartice */
+html[data-theme] .section h2{text-transform:uppercase;letter-spacing:.1em}
+html[data-theme] .section h2::after{content:"";display:block;width:130px;height:12px;margin:.7rem auto 0;border:2px solid var(--line);border-radius:3px;background:linear-gradient(to bottom,#e4572e 0 33%,#f2a900 33% 66%,#17bebb 66%)}
+html[data-theme] .sub{color:var(--muted);margin-top:1rem}
+html[data-theme] .card,html[data-theme] .tile,html[data-theme] .stats{background:var(--card);border:2px solid var(--line);border-radius:var(--radius);box-shadow:5px 5px 0 var(--shadow)}
+html[data-theme] .card{transform:none!important}
+html[data-theme] .card:hover{border-color:var(--line);box-shadow:8px 8px 0 var(--shadow)}
+html[data-theme] .tile{color:var(--text);text-transform:uppercase;letter-spacing:.04em}
+html[data-theme] .tile:hover{background:var(--a);color:#1b1b1b;border-color:var(--line);box-shadow:8px 8px 0 var(--shadow);transform:translate(-2px,-2px)}
+html[data-theme] .stats{background:var(--bg2)}
+html[data-theme] .stat b{background:none;color:var(--a);-webkit-background-clip:border-box;background-clip:border-box;text-shadow:3px 3px 0 var(--shadow)}
+
+/* Okvir za podstranice i footer */
+html[data-theme] .frame-bar{background:var(--bg2);border-bottom:3px solid var(--line)}
+html[data-theme] .frame-bar h2{text-transform:uppercase;letter-spacing:.1em}
+html[data-theme] .frame-view #contentFrame{border-top:0}
+html[data-theme] .footer{background:var(--bg2);border-top:3px solid var(--line)}
+html[data-theme] .footer .copy{border-top:2px dashed var(--line)}
