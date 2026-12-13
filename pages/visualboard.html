@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Board</title>
+<link rel="stylesheet" href="../css/shared.css">
+<link rel="stylesheet" href="../css/retro.css">
+<link rel="stylesheet" href="../css/visualboard.css">
+</head>
+<body>
+<div class="page">
+  <div class="toolbar" id="toolbar">
+    <h1>Visual Board</h1>
+    <div class="tools"></div>
+  </div>
+  <div class="stripes"></div>
+
+  <div class="vb-panel">
+    <button class="btn" id="addNoteBtn">+ Post It</button>
+    <button class="btn" id="addImageBtn">+ Slika</button>
+    <button class="btn" id="uploadBtn">⬆ Svoja slika</button>
+    <button class="btn" id="addQuoteBtn">+ Citat</button>
+    <button class="btn primary" id="saveBtn">💾 Snimi</button>
+    <button class="btn" id="clearBtn">🗑 Očisti ploču</button>
+    <span class="status" id="status"></span>
+    <input type="file" id="fileInput" accept="image/*" hidden>
+  </div>
+
+  <div id="capture">
+    <div id="board"></div>
+  </div>
+
+  <footer class="vb-footer">
+    <p>Web programiranje 2026 © Internacionalna poslovno-informaciona akademija Tuzla</p>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="../js/shared.js"></script>
+<script src="../js/visualboard.js"></script>
+</body>
+</html>
