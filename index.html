@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPI Akademija Tuzla</title>
+<script>document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");</script>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="nav" id="nav">
+  <button class="burger" id="burger" aria-label="Meni" aria-expanded="false"><span></span><span></span><span></span></button>
+  <a class="logo" href="#home" data-home>
+    <span class="logo-mark">IPI</span><span class="logo-text">Akademija</span>
+  </a>
+  <button class="theme-toggle" id="themeToggle" aria-label="Promijeni temu" title="Promijeni temu"><span class="sun">☀️</span><span class="moon">🌙</span></button>
+  <nav class="menu" id="menu">
+    <div class="menu-title">Meni</div>
+    <a href="#home" data-home>Početna</a>
+    <a href="#studij" data-scroll>Studij</a>
+    <a href="#brojke" data-scroll>O nama</a>
+    <div class="dropdown">
+      <button class="drop-btn" aria-haspopup="true">Student Fun Zone <span class="caret">▾</span></button>
+      <div class="drop-content">
+        <a href="#bingo" data-page="pages/bingo.html" data-title="Bingo">🎯 Bingo</a>
+        <a href="#kviz" data-page="pages/kviz.html" data-title="Kviz">❓ Kviz</a>
+        <a href="#whiteboard" data-page="pages/whiteboard.html" data-title="Whiteboard">🖍️ Whiteboard</a>
+        <a href="#visualboard" data-page="pages/visualboard.html" data-title="Visual Board">📌 Visual Board</a>
+        <a href="#kanban" data-page="pages/kanban.html" data-title="Kanban">🗂️ Kanban</a>
+        <a href="#akvarijum" data-page="pages/akvarijum.html" data-title="Akvarijum">🐠 Akvarijum</a>
+      </div>
+    </div>
+    <a href="#kontakt" data-scroll>Kontakt</a>
+  </nav>
+</header>
+<div class="overlay" id="overlay"></div>
+
+<main>
+  <!-- POČETNA -->
+  <div id="homeView">
+    <section class="hero" id="home">
+      <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+      <div class="hero-inner">
+        <p class="eyebrow reveal">Visoka škola · Tuzla</p>
+        <h1 class="reveal">Znanje koje <span class="grad" id="typed">gradi budućnost</span><span class="cursor">|</span></h1>
+        <p class="lead reveal">Internacionalna poslovno-informaciona akademija Tuzla — savremeno poslovanje, informacione tehnologije i tržišne komunikacije.</p>
+        <div class="cta reveal">
+          <a href="#studij" class="btn primary" data-scroll>Istraži studij</a>
+          <a href="#akvarijum" class="btn ghost" data-page="pages/akvarijum.html" data-title="Akvarijum">Otvori Akvarijum 🐠</a>
+        </div>
+      </div>
+      <div class="scroll-hint">↓</div>
+    </section>
+
+    <section class="section" id="studij">
+      <h2 class="reveal">Naši smjerovi</h2>
+      <p class="sub reveal">Praktično znanje, moderni alati i mali timovi.</p>
+      <div class="cards">
+        <article class="card tilt reveal"><div class="ico">💼</div><h3>Poslovanje</h3><p>Menadžment, finansije i preduzetništvo kroz stvarne studije slučaja.</p></article>
+        <article class="card tilt reveal"><div class="ico">💻</div><h3>Informacione tehnologije</h3><p>Web, baze podataka i razvoj softvera — od prve godine u praksi.</p></article>
+        <article class="card tilt reveal"><div class="ico">📣</div><h3>Tržišne komunikacije</h3><p>Marketing, brend i digitalni mediji za novu generaciju stručnjaka.</p></article>
+      </div>
+    </section>
+
+    <section class="section stats" id="brojke">
+      <div class="stat reveal"><b data-count="25">0</b><span>godina tradicije</span></div>
+      <div class="stat reveal"><b data-count="3">0</b><span>studijska smjera</span></div>
+      <div class="stat reveal"><b data-count="1200">0</b><span>studenata</span></div>
+      <div class="stat reveal"><b data-count="95">0</b><span>% zadovoljstva</span></div>
+    </section>
+
+    <section class="section" id="funzone">
+      <h2 class="reveal">Student Fun Zone</h2>
+      <p class="sub reveal">Učenje i zabava na istom mjestu. Klikni i otvori unutar portala.</p>
+      <div class="tiles">
+        <a class="tile reveal" href="#bingo" data-page="pages/bingo.html" data-title="Bingo"><span>🎯</span>Bingo</a>
+        <a class="tile reveal" href="#kviz" data-page="pages/kviz.html" data-title="Kviz"><span>❓</span>Kviz</a>
+        <a class="tile reveal" href="#whiteboard" data-page="pages/whiteboard.html" data-title="Whiteboard"><span>🖍️</span>Whiteboard</a>
+        <a class="tile reveal" href="#visualboard" data-page="pages/visualboard.html" data-title="Visual Board"><span>📌</span>Visual Board</a>
+        <a class="tile reveal" href="#kanban" data-page="pages/kanban.html" data-title="Kanban"><span>🗂️</span>Kanban</a>
+        <a class="tile reveal" href="#akvarijum" data-page="pages/akvarijum.html" data-title="Akvarijum"><span>🐠</span>Akvarijum</a>
+      </div>
+    </section>
+  </div>
+
+  <!-- OKVIR ZA PODSTRANICE -->
+  <section id="frameView" class="frame-view" hidden>
+    <div class="frame-bar">
+      <button class="btn ghost small" id="backBtn">← Nazad</button>
+      <h2 id="frameTitle"></h2>
+    </div>
+    <iframe id="contentFrame" title="Sadržaj" loading="lazy"></iframe>
+  </section>
+</main>
+
+<footer class="footer" id="kontakt">
+  <div>
+    <div class="logo"><span class="logo-mark">IPI</span><span class="logo-text">Akademija</span></div>
+    <p>Internacionalna poslovno-informaciona akademija Tuzla</p>
+  </div>
+  <div>
+    <p>📍 Tuzla, Bosna i Hercegovina</p>
+    <p>✉️ info@ipi-akademija.example</p>
+  </div>
+  <p class="copy">© 2026 IPI Akademija · Projekat iz Web programiranja</p>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
