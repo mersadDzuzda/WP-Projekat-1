@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Whiteboard</title>
+<link rel="stylesheet" href="../css/shared.css">
+<link rel="stylesheet" href="../css/whiteboard.css">
+</head>
+<body>
+<div class="page">
+  <div class="toolbar" id="toolbar">
+    <h1>Whiteboard</h1>
+    <div class="tools"></div>
+  </div>
+  <div class="stripes"></div>
+
+  <div class="panel">
+    <div class="group" id="toolGroup">
+      <button class="btn tool active" data-tool="pen" title="Olovka">✏️ Olovka</button>
+      <button class="btn tool" data-tool="eraser" title="Gumica">🧽 Gumica</button>
+      <button class="btn tool" data-tool="line" title="Linija">╱ Linija</button>
+      <button class="btn tool" data-tool="rect" title="Pravougaonik">▭ Kutija</button>
+      <button class="btn tool" data-tool="ellipse" title="Elipsa">◯ Krug</button>
+      <button class="btn tool" data-tool="text" title="Tekst">T Tekst</button>
+    </div>
+    <div class="group" id="colorGroup"></div>
+    <div class="group">
+      <label class="size">Debljina <input type="range" id="size" min="1" max="40" value="4"> <b id="sizeVal">4</b></label>
+    </div>
+    <div class="group">
+      <button class="btn" id="undoBtn">↶ Nazad</button>
+      <button class="btn" id="redoBtn">↷ Naprijed</button>
+      <button class="btn" id="clearBtn">🗑 Očisti</button>
+    </div>
+  </div>
+
+  <div class="board-wrap" id="capture">
+    <canvas id="board" width="1000" height="560"></canvas>
+  </div>
+  <p class="note">Savjet: Ctrl+Z poništava, Ctrl+Y vraća. Crtež se automatski pamti u pregledniku.</p>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="../js/shared.js"></script>
+<script src="../js/whiteboard.js"></script>
+</body>
+</html>
