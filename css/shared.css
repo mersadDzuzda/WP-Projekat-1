@@ -1,0 +1,27 @@
+:root{--bg:#0b1220;--bg2:#111a2e;--card:#16213a;--text:#e8edf7;--muted:#9aa8c4;--a:#22d3ee;--b:#818cf8;--radius:18px;--line:rgba(255,255,255,.1)}
+[data-theme="light"]{--bg:#f4f7fb;--bg2:#ffffff;--card:#ffffff;--text:#0f172a;--muted:#55627a;--a:#0891b2;--b:#6366f1;--line:rgba(15,23,42,.12)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;transition:background-color .4s,color .4s}
+.page{max-width:1200px;margin:0 auto;padding:1.5rem 5vw 3rem}
+.toolbar{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin-bottom:1.5rem}
+.toolbar h1{font-size:1.6rem}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap}
+
+.btn{display:inline-block;padding:.65rem 1.3rem;border-radius:999px;font-weight:600;font-family:inherit;font-size:.95rem;cursor:pointer;color:var(--text);border:1px solid var(--line);background:rgba(128,128,128,.08);transition:transform .25s,box-shadow .25s,border-color .25s}
+.btn:hover{transform:translateY(-1px);border-color:var(--a);color:var(--a)}
+.btn.primary{background:linear-gradient(135deg,var(--a),var(--b));color:#0b1220;border-color:transparent}
+.btn.primary:hover{color:#0b1220;box-shadow:0 6px 16px rgba(34,211,238,.25)}
+.btn:disabled{opacity:.5;cursor:wait}
+
+input,select{font-family:inherit;font-size:1rem;color:var(--text);background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:.65rem .9rem;outline:none;transition:border-color .25s}
+input:focus,select:focus{border-color:var(--a)}
+
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:.3s;z-index:1000;padding:1rem}
+.modal-bg.show{opacity:1;visibility:visible}
+.modal{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:2rem;width:min(420px,100%);transform:translateY(12px);transition:.3s;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.modal-bg.show .modal{transform:none}
+.modal h2{margin-bottom:.4rem;font-size:1.3rem}
+.modal p{color:var(--muted);margin-bottom:1rem;font-size:.95rem}
+.modal input{width:100%}
+.modal .err{color:#f87171;font-size:.85rem;min-height:1.2rem;margin:.4rem 0 .8rem}
+.modal .actions{display:flex;gap:.6rem;justify-content:flex-end}

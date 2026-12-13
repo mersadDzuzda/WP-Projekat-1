@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bingo</title>
+<link rel="stylesheet" href="../css/shared.css">
+<link rel="stylesheet" href="../css/bingo.css">
+</head>
+<body>
+<div class="page">
+  <div class="toolbar" id="toolbar">
+    <h1>🎯 Bingo</h1>
+    <div class="tools"></div>
+  </div>
+
+  <div class="content" id="contentToConvert">
+    <h2 class="title">BINGO</h2>
+    <table class="bingo" id="bingoTable"></table>
+    <div class="status" id="status">Označeno: <b id="markedCount">1</b> / 25</div>
+    <p>Skupi 5 potpisa zaredom - BINGO!</p>
+    <p>Svaka osoba može staviti inicijale na vaš papir samo dva puta.</p>
+  </div>
+</div>
+
+<div class="win" id="win" hidden>🎉 BINGO! 🎉</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="../js/shared.js"></script>
+<script src="../js/bingo.js"></script>
+</body>
+</html>

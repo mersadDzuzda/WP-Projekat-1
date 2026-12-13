@@ -1,0 +1,15 @@
+.content{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;text-align:center}
+.title{font-size:2rem;letter-spacing:.3em;margin-bottom:1rem;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.bingo{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:8px;margin:0 auto 1rem}
+.bingo td{background:var(--card);border:1px solid var(--line);border-radius:12px;height:96px;padding:.4rem;font-size:.85rem;line-height:1.25;text-align:center;vertical-align:middle;cursor:pointer;user-select:none;position:relative;transition:background-color .25s,border-color .25s,transform .2s}
+.bingo td:hover{border-color:var(--a);transform:translateY(-1px)}
+.bingo td.marked{background:linear-gradient(135deg,rgba(34,211,238,.25),rgba(129,140,248,.25));border-color:var(--a)}
+.bingo td.marked::after{content:"\2713";position:absolute;top:4px;right:8px;color:var(--a);font-weight:700}
+.bingo td.free{font-weight:700;cursor:default;letter-spacing:.05em}
+.bingo td.line{background:linear-gradient(135deg,var(--a),var(--b));color:#0b1220;border-color:transparent}
+.bingo td.line::after{color:#0b1220}
+.status{color:var(--muted);margin-bottom:1rem}
+.content p{color:var(--muted);font-size:.95rem}
+.win{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.9);background:linear-gradient(135deg,var(--a),var(--b));color:#0b1220;font-size:2.4rem;font-weight:800;padding:1.5rem 3rem;border-radius:var(--radius);box-shadow:0 20px 60px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:.5s;z-index:500}
+.win.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media(max-width:640px){.bingo{border-spacing:4px}.bingo td{height:72px;font-size:.68rem;padding:.2rem}}

@@ -1,0 +1,14 @@
+.quiz{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:2rem;max-width:760px;margin:0 auto}
+.hint{color:var(--muted);font-size:.9rem;margin-bottom:1.2rem}
+.question{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:1rem 1.2rem 1.1rem;margin-bottom:1rem;transition:border-color .3s,background-color .3s}
+.question legend{font-weight:600;padding:0 .5rem}
+.question label{display:flex;align-items:center;gap:.6rem;padding:.5rem .6rem;border-radius:10px;cursor:pointer;border:1px solid transparent;transition:background-color .2s}
+.question label:hover{background:rgba(128,128,128,.12)}
+.question input{accent-color:var(--a);width:1.05rem;height:1.05rem}
+.question.right{border-color:#22c55e;background:rgba(34,197,94,.08)}
+.question.wrong{border-color:#ef4444;background:rgba(239,68,68,.08)}
+.question label.is-correct{border-color:#22c55e;background:rgba(34,197,94,.18)}
+.question label.is-wrong{border-color:#ef4444;background:rgba(239,68,68,.18)}
+.actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}
+.result{margin-top:1.2rem;font-size:1.25rem;font-weight:700;min-height:1.6rem;background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.result.warn{background:none;color:#f59e0b;-webkit-background-clip:initial;font-size:1rem}
