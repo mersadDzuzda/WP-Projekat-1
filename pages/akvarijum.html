@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akvarijum</title>
+<link rel="stylesheet" href="../css/shared.css">
+<link rel="stylesheet" href="../css/retro.css">
+<link rel="stylesheet" href="../css/akvarijum.css">
+</head>
+<body>
+<div class="page">
+  <div class="toolbar" id="toolbar">
+    <h1>Akvarijum</h1>
+    <div class="tools"></div>
+  </div>
+  <div class="stripes"></div>
+
+  <div class="aq-panel" id="aqPanel"></div>
+
+  <div class="aq-layout">
+
+    <!-- LIJEVO: biljke i dekoracije -->
+    <aside class="xp-win" id="plantWin">
+      <div class="xp-title">
+        <span>🌿 Biljke i dekoracije</span>
+        <span class="xp-ctrl" aria-hidden="true"><i>–</i><i>□</i><i class="x">✕</i></span>
+      </div>
+      <div class="xp-body">
+        <fieldset><legend>Biljke</legend><div class="xp-list" id="gridPlants"></div></fieldset>
+        <fieldset><legend>Dekoracije</legend><div class="xp-list" id="gridDecor"></div></fieldset>
+      </div>
+    </aside>
+
+    <!-- SREDINA: akvarijum -->
+    <div id="capture">
+      <div class="tank-frame">
+        <div class="tank" id="tank">
+          <svg class="sand" viewBox="0 0 1000 140" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 50 Q110 14 240 40 T500 34 T760 44 T1000 28 L1000 140 L0 140 Z"
+                  fill="#e8c47a" stroke="#1b1b1b" stroke-width="3" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <div class="sand-grains" id="sandGrains"></div>
+          <div class="airstone" title="Pumpa"></div>
+          <div class="murk"></div>
+          <div class="night"></div>
+        </div>
+      </div>
+      <div class="tank-base">
+        <div class="base-btns">
+          <button type="button" class="switch orange" id="removeBtn" title="Ukloni označeni element (ili dvoklik na njega)" aria-label="Ukloni označeno" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+          <button type="button" class="switch purple" id="clearBtn" title="Očisti akvarijum" aria-label="Očisti akvarijum">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>
+          </button>
+        </div>
+        <span class="base-label">IPI Akvarijum</span>
+        <div class="base-btns">
+          <button type="button" class="switch" id="powerBtn" title="Svjetlo uključeno/isključeno" aria-label="Svjetlo">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v9"/>
+              <path d="M6.3 6.8a8.5 8.5 0 1 0 11.4 0"/>
+            </svg>
+          </button>
+          <button type="button" class="switch blue" id="waterBtn" title="Čista / prljava voda" aria-label="Voda" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 Q5 12 5 15 a7 7 0 0 0 14 0 Q19 12 12 3 Z"/></svg>
+          </button>
+          <button type="button" class="switch green" id="feedBtn" title="Nahrani ribe (crvići)" aria-label="Hranjenje riba">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16 Q7 8 10 15 T16 14 T19 11"/><path d="M20 10h.01"/></svg>
+          </button>
+          <button type="button" class="switch orange" id="pumpBtn" title="Pumpa" aria-label="Pumpa" aria-pressed="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M9 18h.01M14 14h.01M10 9h.01M15 5h.01"/>
+    <circle cx="9" cy="18" r="2.2"/><circle cx="14" cy="14" r="1.6"/><circle cx="10" cy="9" r="1.9"/><circle cx="15" cy="5" r="1.4"/>
+  </svg>
+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- DESNO: ribe po zonama -->
+    <aside class="xp-win" id="fishWin">
+      <div class="xp-title">
+        <span>🐠 Ribe</span>
+        <span class="xp-ctrl" aria-hidden="true"><i>–</i><i>□</i><i class="x">✕</i></span>
+      </div>
+      <div class="xp-body">
+        <fieldset><legend>Površina</legend><div class="xp-grid" id="gridPovrsina"></div></fieldset>
+        <fieldset><legend>Sredina</legend><div class="xp-grid" id="gridSredina"></div></fieldset>
+        <fieldset><legend>Dno</legend><div class="xp-grid" id="gridDno"></div></fieldset>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="../js/shared.js"></script>
+<script src="../js/akvarijum.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+/* Akvarijum - retro (tema je u retro.css) */
+.aq-panel:empty{display:none}
+.aq-panel{display:flex;flex-wrap:wrap;gap:1rem 1.6rem;align-items:center;background:var(--bg2);border:2px solid var(--line);border-radius:8px;box-shadow:5px 5px 0 var(--shadow);padding:.9rem 1rem;margin-bottom:1.4rem}
+
+/* Raspored: lijevo biljke, sredina akvarijum, desno ribe */
+.aq-layout{display:grid;grid-template-columns:215px minmax(0,1fr) 215px;gap:1.4rem;align-items:start;
+  width:min(1480px,96vw);position:relative;left:50%;transform:translateX(-50%)}
+#capture{min-width:0;padding:6px 6px 0}
+@media (max-width:1100px){
+  .aq-layout{grid-template-columns:1fr}
+  .aq-layout{width:auto;left:0;transform:none}
+  #capture{order:-1}
+  .xp-body{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+  .xp-body fieldset{margin:0}
+}
+
+/* Srebrni okvir sa zaobljenim vrhom (kao retro akvarijum lampa) */
+.tank-frame{background:linear-gradient(160deg,#f4f6f8,#aeb6bd 55%,#d9dee2);border:3px solid #1b1b1b;border-radius:34px 34px 10px 10px;padding:18px 18px 14px;box-shadow:8px 8px 0 var(--shadow)}
+
+/* Staklo sa vodom */
+.tank{--w1:#3bb8ee;--w2:#0a4a9a;position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border:3px solid #1b1b1b;border-radius:22px 22px 6px 6px;background:linear-gradient(to bottom,var(--w1),var(--w2));box-shadow:inset 0 0 40px rgba(255,255,255,.25),inset 0 -30px 50px rgba(0,0,40,.25)}
+.tank::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(105deg,rgba(255,255,255,.09) 0 38px,transparent 38px 110px);pointer-events:none;transition:opacity .4s}
+.tank::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,rgba(255,255,255,.28),transparent 28%);pointer-events:none;z-index:50}
+
+.sand{position:absolute;left:0;bottom:0;width:100%;height:20%;z-index:1}
+.sand-grains{position:absolute;left:0;bottom:0;width:100%;height:15%;z-index:2;pointer-events:none}
+.grain{position:absolute;border-radius:50%}
+
+/* Svjetlo uključeno/isključeno */
+.night{position:absolute;inset:0;z-index:40;background:rgba(0,8,40,.62);opacity:0;pointer-events:none;transition:opacity .4s}
+.tank.off .night{opacity:1}
+.tank.off::before{opacity:0}
+
+/* Prljava voda */
+.murk{position:absolute;inset:0;z-index:30;pointer-events:none;opacity:0;transition:opacity .7s;
+  background:linear-gradient(to bottom,rgba(150,160,60,.62),rgba(78,66,24,.78))}
+.tank.dirty .murk{opacity:1}
+
+/* Elementi u akvariju */
+.aq-item{position:absolute;cursor:pointer;user-select:none}
+.aq-item svg{display:block;width:100%;height:auto}
+.aq-item.plant{z-index:5}
+.aq-item.decor{z-index:6}
+.aq-item.fish{z-index:10}
+.aq-item.selected svg{filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #ffe27a)}
+
+/* Crvići (hrana) */
+.worm{position:absolute;z-index:9;pointer-events:none}
+.worm svg{display:block;width:100%;height:auto;transform-origin:50% 50%;animation:wiggle .45s ease-in-out infinite alternate}
+@keyframes wiggle{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+@media (prefers-reduced-motion:reduce){.worm svg{animation:none}}
+
+/* Podnožje */
+.tank-base{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin:0 28px;padding:.5rem 1.2rem;background:linear-gradient(to bottom,#d9dee2,#9aa3ab);border:3px solid #1b1b1b;border-top:0;border-radius:0 0 14px 14px;box-shadow:6px 6px 0 var(--shadow);color:#1b1b1b}
+.base-label{font-weight:700;text-transform:uppercase;letter-spacing:.2em;font-size:.85rem;text-align:center}
+.base-btns{display:flex;gap:10px}
+
+/* Okrugla XP dugmad u podnožju */
+.switch{position:relative;width:46px;height:46px;padding:0;overflow:hidden;cursor:pointer;
+  border:2px solid #fff;border-radius:7px;
+  background:radial-gradient(circle at 50% 115%,#ff9a6b 0,transparent 60%),linear-gradient(to bottom,#e8704f,#c8300f 55%,#b9250a);
+  box-shadow:0 0 0 1px #7a1a06,0 2px 4px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.6);transition:filter .2s}
+.switch::before{content:"";position:absolute;left:0;right:0;top:0;height:48%;
+  background:linear-gradient(to bottom,rgba(255,255,255,.55),rgba(255,255,255,.1));
+  border-radius:5px 5px 50% 50% / 5px 5px 12px 12px;pointer-events:none}
+.switch svg{position:relative;width:26px;height:26px;fill:none;stroke:#fff;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.45))}
+.switch:hover{filter:brightness(1.1)}
+.switch:active{transform:translateY(1px);filter:brightness(.92)}
+.switch.off{filter:grayscale(.85) brightness(.75)}
+.switch.green{background:radial-gradient(circle at 50% 115%,#b6ff95 0,transparent 60%),linear-gradient(to bottom,#6fd75a,#34a523 55%,#2b8c1c);box-shadow:0 0 0 1px #144d0b,0 2px 4px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.6)}
+.switch.blue{background:radial-gradient(circle at 50% 115%,#9fd0ff 0,transparent 60%),linear-gradient(to bottom,#5aa8ff,#1e63d8 55%,#1651b8);box-shadow:0 0 0 1px #0b2f78,0 2px 4px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.6)}
+.switch.blue.active{filter:brightness(.8)}
+.switch.orange{background:radial-gradient(circle at 50% 115%,#ffd89a 0,transparent 60%),linear-gradient(to bottom,#ffb347,#ec7d10 55%,#cf6a08);box-shadow:0 0 0 1px #7a3d04,0 2px 4px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.6)}
+.switch.purple{background:radial-gradient(circle at 50% 115%,#d2bdff 0,transparent 60%),linear-gradient(to bottom,#9b7be0,#6540b8 55%,#55329f);box-shadow:0 0 0 1px #2e1a66,0 2px 4px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.6)}
+.switch:disabled{cursor:not-allowed;filter:grayscale(.9) brightness(.8);opacity:.7}
+.switch:disabled:active{transform:none}
+
+/* ===== Windows XP prozori (Luna) ===== */
+.xp-win{font-family:Tahoma,"Segoe UI",Verdana,sans-serif;font-size:12px;color:#000;background:#ece9d8;
+  border:3px solid #0831d9;border-top:0;border-radius:9px 9px 3px 3px;box-shadow:5px 5px 0 var(--shadow);overflow:hidden;text-shadow:none;letter-spacing:normal;text-transform:none}
+.xp-title{display:flex;align-items:center;justify-content:space-between;padding:5px 5px 5px 9px;color:#fff;font-weight:700;font-size:13px;
+  text-shadow:1px 1px #0f1089;
+  background:linear-gradient(to bottom,#0997ff 0,#0053ee 8%,#0050ee 40%,#0066ff 88%,#0066ff 93%,#005bff 95%,#003dd7 96%,#003dd7 100%)}
+.xp-ctrl{display:flex;gap:2px}
+.xp-ctrl i{display:flex;align-items:center;justify-content:center;width:21px;height:21px;border:1px solid #fff;border-radius:3px;
+  font-style:normal;font-size:11px;font-weight:700;line-height:1;text-shadow:none;
+  background:radial-gradient(circle at 90% 90%,#0054e9 0,#2263d5 55%,#4479e4 100%)}
+.xp-ctrl i.x{background:radial-gradient(circle at 90% 90%,#cc4600 0,#dc6527 55%,#e68c61 100%)}
+.xp-body{padding:8px}
+.xp-body fieldset{margin:0 0 8px;padding:6px 8px 8px;border:1px solid #d0d0bf;border-radius:4px}
+.xp-body fieldset:last-child{margin-bottom:0}
+.xp-body legend{padding:0 4px;color:#0046d5;font-weight:700;font-size:12px}
+.xp-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.xp-list{display:flex;flex-direction:column;gap:6px}
+
+.xp-btn{display:flex;align-items:center;gap:6px;width:100%;margin:0;padding:4px 6px;
+  font:12px Tahoma,"Segoe UI",Verdana,sans-serif;color:#000;text-align:left;text-transform:none;letter-spacing:normal;font-weight:400;cursor:pointer;
+  border:1px solid #003c74;border-radius:3px;box-shadow:none;
+  background:linear-gradient(to bottom,#fff 0,#f4f3ee 20%,#ecebe5 86%,#d6d0c5 100%)}
+.xp-btn svg{flex:none;width:40px;height:34px}
+.xp-btn:hover{box-shadow:inset 0 -2px 0 #f8b330,inset 0 2px 0 #fdd8a0,inset 2px 0 0 #fbc360,inset -2px 0 0 #fbc360}
+.xp-btn:active{background:linear-gradient(to bottom,#cdcac3 0,#e2dfd6 100%);box-shadow:inset 0 0 0 1px #8d8a80}
+.xp-btn:focus-visible{outline:1px dotted #000;outline-offset:-4px}
+.xp-btn.fish{flex-direction:column;justify-content:center;gap:2px;text-align:center;padding:5px 3px;line-height:1.15}
+.xp-btn.fish svg{width:56px;height:38px}
+
+
+/* Pumpa i mjehurići */
+.switch.orange{background:radial-gradient(circle at 50% 115%,#ffe08a 0,transparent 60%),linear-gradient(to bottom,#ffc23a,#f08c00 55%,#d97800);box-shadow:0 0 0 1px #7a4300,0 2px 4px rgba(0,0,0,.45),inset 0 1px 1px rgba(255,255,255,.6)}
+.switch.orange.active{filter:brightness(.8)}
+.airstone{position:absolute;left:88.5%;bottom:5%;width:4%;aspect-ratio:2/1.3;z-index:3;border:2px solid #1b1b1b;border-radius:40% 40% 20% 20%;background:linear-gradient(#cfd6dc,#8f99a2)}
+.bubble{position:absolute;z-index:12;pointer-events:none;aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(255,255,255,.85);
+  background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(255,255,255,.15) 45%,rgba(255,255,255,.05))}
+
+  /* Plutanje riba u mjestu */
+.floating{animation:float 4s ease-in-out infinite}
+@keyframes float{
+  0%   {translate:0 0;     rotate:0deg}
+  25%  {translate:3px -4px; rotate:1.2deg}
+  50%  {translate:0 -7px;   rotate:0deg}
+  75%  {translate:-3px -3px;rotate:-1.2deg}
+  100% {translate:0 0;     rotate:0deg}
+}
+@media (prefers-reduced-motion:reduce){.floating{animation:none}}
