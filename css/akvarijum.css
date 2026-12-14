@@ -122,4 +122,28 @@
   75%  {translate:-3px -3px;rotate:-1.2deg}
   100% {translate:0 0;     rotate:0deg}
 }
-@media (prefers-reduced-motion:reduce){.floating{animation:none}}
+
+/* Patrikova kuća */
+.patrick-house{position:absolute;left:11%;bottom:4%;width:14%;aspect-ratio:200/120;z-index:4;pointer-events:none}
+.ph-rock,.ph-patrick{pointer-events:auto;cursor:pointer}
+.ph-rock{position:absolute;inset:0;z-index:2;transform-origin:0 100%;
+  transition:transform 1s cubic-bezier(.34,1.3,.5,1)}
+.ph-rock svg{display:block;width:100%;height:100%}
+.patrick-house.open .ph-rock{transform:rotate(-90deg)}
+
+.ph-pit{position:absolute;left:-4%;right:-4%;bottom:-6%;height:22%;border-radius:50%;z-index:0;
+  background:radial-gradient(ellipse at 50% 40%,#8a6238 0,#b88a5a 70%,#e6c689 100%);
+  border:2px solid #7a5530;opacity:0;transition:opacity .4s}
+.patrick-house.open .ph-pit{opacity:1}
+
+.ph-patrick{position:absolute;left:20%;bottom:6%;height:190%;z-index:1;
+  opacity:0;transform:translateY(35%) scale(.7);transform-origin:50% 100%;
+  transition:opacity .25s,transform .25s}
+.ph-patrick svg{display:block;height:100%;width:auto;transform-origin:50% 100%}
+.patrick-house.open .ph-patrick{opacity:1;transform:none;
+  transition:opacity .5s .45s,transform .6s .45s cubic-bezier(.3,1.5,.5,1)}
+.patrick-house.open .ph-patrick svg{animation:phWave 1.8s ease-in-out 1.1s infinite}
+@keyframes phWave{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+
+
+@keyframes phWave{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}

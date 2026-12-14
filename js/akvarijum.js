@@ -243,15 +243,15 @@
     el.innerHTML = c.svg;
     tank.appendChild(el);
 
-        if (c.kind === 'fish') {
+if (c.kind === 'fish') {
       el.classList.add('floating');
       el.style.animationDuration = rand(3, 5.5) + 's';
       el.style.animationDelay = (-rand(0, 5)) + 's';
     }
-    
     const it = { uid: uid, type: c.id, kind: c.kind, w: c.w, h: h, x: x, y: y, homeY: homeY, speed: rand(0.12, 0.19), el: el };
     el.addEventListener('click', e => { e.stopPropagation(); select(it); });
     el.addEventListener('dblclick', e => { e.preventDefault(); removeItem(it); });
+       
     items.push(it);
     if (!pos) saveState();
     return it;
@@ -429,6 +429,43 @@
   pumpBtn.addEventListener('click', () => setPump(!pumpTimer));
   setPump(localStorage.getItem(PUMP_KEY) === 'on');
   
+
+    /* ---------- Patrikova kuća ---------- */
+   /* ---------- Patrikova kuća ---------- */
+  const house = document.getElementById('patrickHouse');
+  const HOUSE_KEY = 'akvarijum-patrik';
+  let houseTimer = null;
+
+  const patrickAudio = new Audio('../assets/sounds/patrik.mp3');
+  patrickAudio.volume = 0.6;
+
+  function patrickSound() {
+    patrickAudio.currentTime = 0;
+    patrickAudio.play().catch(() => {});
+  }
+
+  function setHouse(open) {
+    house.classList.toggle('open', open);
+    house.setAttribute('aria-expanded', String(open));
+    localStorage.setItem(HOUSE_KEY, open ? 'open' : 'closed');
+  }
+
+  function toggleHouse(e) {
+    e.stopPropagation();
+    const open = !house.classList.contains('open');
+    setHouse(open);
+    clearTimeout(houseTimer);
+    if (open) houseTimer = setTimeout(patrickSound, 450);
+  }
+
+  house.addEventListener('click', toggleHouse);
+  house.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleHouse(e); }
+  });
+  setHouse(localStorage.getItem(HOUSE_KEY) === 'open');
+
+
+
   /* ---------- PDF, PNG i mail (shared.js) ---------- */
   Share.init({
     target: '#capture',
