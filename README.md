@@ -142,4 +142,3 @@ Smještene su u `css/shared.css` i `js/shared.js`, a koriste ih sve četiri stra
 
 ---
 
-*Projekat je rađen postepeno, a historija commitova prikazuje razvoj stranica korak po korak.*
