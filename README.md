@@ -140,5 +140,7 @@ Smještene su u `css/shared.css` i `js/shared.js`, a koriste ih sve četiri stra
 - **Biblioteke:** [html2canvas](https://html2canvas.hertzen.com/) i [jsPDF](https://github.com/parallax/jsPDF) (MIT licenca).
 - **Laboratorijske i auditorne vježbe** (Bingo, Kviz, Whiteboard, Visual Board, Kanban): materijali predmeta Web programiranje, IPI Akademija.
 
+Pomoć pri izradi: AI asistent Perplexity (prijedlozi koda i objašnjenja), uz samostalno testiranje i prilagođavanje." Tako je navedeno i na GitHubu.
+
 ---
 
